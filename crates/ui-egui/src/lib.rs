@@ -54,6 +54,7 @@ pub mod sync;
 pub mod tasks;
 pub mod theme;
 mod thumb;
+pub mod tm;
 pub mod widgets;
 pub mod window_place;
 
