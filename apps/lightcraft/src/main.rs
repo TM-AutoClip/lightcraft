@@ -602,10 +602,7 @@ fn main() -> eframe::Result {
                 // HDR display: SDR unless the surface, platform and display all allow HDR
                 hdr_display::report(cc.wgpu_render_state.as_ref().map(|r| r.target_format));
                 let mut app = LightcraftApp::new(session, services(cc, app_log_file.as_deref()));
-                // Nightly is updated by the Launcher, never by the app's own release feed.
-                if !nightly {
-                    app.set_startup_update_check(true);
-                }
+                app.set_startup_update_check(false); // TM AutoClip yamasi: surum sabit, acilista guncelleme sorulmaz
                 if let Some(ui) = prefs {
                     app.ui = ui;
                 }
